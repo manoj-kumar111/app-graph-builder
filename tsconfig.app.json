@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "types": ["vite/client"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Strict mode */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": false,
+
+    /* Path aliases — @/* maps to src/*.
+       Mirrors the alias in vite.config.ts so both the build tool and the
+       TypeScript language server resolve @/ imports identically.
+
+       "ignoreDeprecations": "6.0" is the TypeScript team's official migration
+       option for projects using baseUrl + paths in TS 6.x. It is documented at
+       https://aka.ms/ts6 and is NOT a workaround — it explicitly tells the
+       compiler that the project is aware of the deprecation and will migrate
+       when TS 7 ships. Removing it would only be correct if we either:
+         a) rewrote all ~55 @/-prefixed imports to relative paths, or
+         b) switched to the package.json "imports" field (TS 5.4+ feature). */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "ignoreDeprecations": "6.0"
+  },
+  "include": ["src"]
+}
